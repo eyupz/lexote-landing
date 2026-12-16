@@ -3,6 +3,9 @@
 
 No runtime translation service. Unknown Turkish copy stops the build so source
 changes cannot silently leave the English version incomplete.
+
+privacy.html and terms.html are not built here: their reviewed English texts are
+versioned and hashed separately (legal-manifest.json) and must not be rewritten.
 """
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -130,7 +133,7 @@ def localize_schema(document):
                 node['audience']['audienceType'] = 'Lawyers'
                 node['featureList'] = [
                     'Calculate a due date from the date of service and a time limit (HMK, Article 92)',
-                    'Information on holidays, electronic service, working days and the judicial recess (HMK, Articles 93 and 104; Turkish Notification Law, Article 7/a)',
+                    'Deadline calculation and procedure-specific holiday information',
                     'Colour-coded urgency indicators and deadline filters',
                     'Critical reminders 24, 12, 6 and 1 hour before a deadline, and a notification when it expires',
                     'An in-app calendar showing notes due each day',
@@ -162,6 +165,9 @@ def main():
         for prefix in ('fonts/', 'img/', 'media/', 'styles.css', 'language.js'):
             output = output.replace('"' + prefix, '"/' + prefix).replace("'" + prefix, "'/" + prefix)
         output = output.replace('https://apps.apple.com/tr/', 'https://apps.apple.com/')
+        # Screens, videos and the share image have their own English versions.
+        output = re.sub(r'((?:img|media)/\d{8})/tr/', r'\1/en/', output)
+        output = output.replace('/og-image.jpg', '/og-image-en.jpg')
         output = output.replace('content="tr_TR"', 'content="en_GB"')
         output = output.replace('property="og:locale:alternate" content="en_GB"', 'property="og:locale:alternate" content="tr_TR"')
         page_path = '' if filename == 'index.html' else filename

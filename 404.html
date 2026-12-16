@@ -39,7 +39,6 @@
         <p class="sub" data-en="Just like 31 February. The address may have changed or been mistyped.">Tıpkı 31 Şubat gibi. Adres değişmiş ya da yanlış yazılmış olabilir.</p>
         <div class="missing-actions">
           <a class="btn btn-gold" href="/" data-en="Return to the home page">Ana sayfaya dönün</a>
-          <a class="btn btn-ghost" href="/#sss" data-en="FAQs">Sık sorulan sorular</a>
         </div>
       </div>
 
@@ -57,11 +56,14 @@
 
   <script>
     // GitHub Pages olmayan her adreste bu dosyayı gösterir; /en/ altındaki adreslerde de.
-    // O adreslerde metinler yerinde İngilizceye çevrilir, yazılan adres değişmez.
-    // data-en metinleri i18n/en.json ile aynı olmalı (scripts/check-i18n.cjs denetler).
+    // Orada metinler yerinde İngilizceye çevrilir. data-en metinleri i18n/en.json ile aynı
+    // olmalı (scripts/check-i18n.cjs denetler).
     (function () {
       var root = document.documentElement;
-      if (root.lang === 'en' || !/^\/en(\/|$)/.test(location.pathname)) return;
+      var en = /^\/en(\/|$)/.test(location.pathname);
+      // Yazılan hatalı adres yerine düzgün bir adres görünür; bu adresler de 404 döner, yenilemede aynı sayfa gelir.
+      history.replaceState(null, '', en ? '/en/page-not-found' : '/sayfa-bulunamadi');
+      if (!en || root.lang === 'en') return;
       root.lang = 'en';
       document.title = 'Page not found — Lexote';
       document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
