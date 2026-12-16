@@ -28,52 +28,63 @@
       history.replaceState(null, '', location.pathname)
     })()
   </script>
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=20261216-2" />
   <style>
-    :root { --bg: #111715; --card: #1e2b27; --text: #e8f2f0; --muted: #7a9e96; --gold: #c9a84c; --danger: #e53935; --primary: #245b52; --primary-hover: #2e7066; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { background: var(--bg); }
-    body { min-height: 100vh; color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; display: flex; justify-content: center; }
-    main { width: 100%; max-width: 440px; padding: 72px 24px 48px; visibility: hidden; }
-    main.ready { visibility: visible; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 56px; }
-    .language-switch { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 24px; }
-    .language-switch button { min-width: 44px; min-height: 44px; border: 1px solid #2a3632; border-radius: 8px; background: transparent; color: var(--muted); font: 600 13px system-ui; cursor: pointer; }
-    .language-switch button[aria-pressed="true"] { color: var(--gold); background: var(--card); }
-    .language-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; color: var(--gold); }
-    .name { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; letter-spacing: 1.5px; }
-    .rule { width: 20px; height: 2px; border-radius: 1px; background: var(--gold); margin-bottom: 18px; }
-    .rule.bad { background: var(--danger); }
-    h1 { font-size: 24px; line-height: 1.3; font-weight: 600; margin-bottom: 12px; }
-    p { font-size: 16px; line-height: 1.6; color: var(--muted); margin-bottom: 32px; }
-    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: var(--primary); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
-    .btn:hover { background: var(--primary-hover); }
-    .btn[hidden] { display: none; }
-    .spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #2a3632; border-top-color: var(--gold); animation: spin .9s linear infinite; }
-    .spinner[hidden] { display: none; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Bağlantısız açılışta ana sayfaya gidilirken hiçbir şey görünmez */
+    #page { visibility: hidden; }
+    #page.ready { visibility: visible; }
   </style>
 </head>
 <body>
-  <main id="main" aria-live="polite">
-    <nav class="language-switch" aria-label="Language / Dil">
-      <button type="button" lang="tr" data-verify-language="tr" aria-pressed="true">TR</button>
-      <button type="button" lang="en" data-verify-language="en" aria-pressed="false">EN</button>
-    </nav>
-    <div class="brand"><span class="mark" aria-hidden="true">L</span><span class="name">Lexote</span></div>
-    <div class="rule" id="rule"></div>
-    <h1 id="title"></h1>
-    <p id="body"></p>
-    <div class="spinner" id="spinner" role="status"></div>
-    <a class="btn" id="open" href="lexote://" hidden></a>
-    <button class="btn" id="retry" type="button" hidden></button>
+  <div id="page">
+  <header class="navbar still">
+    <div class="container nav-inner">
+      <a class="brand" id="home" href="/" aria-label="Lexote">
+        <img class="mark" src="/brand/icon.png?v=r09" width="36" height="36" alt="" />
+        <img class="brand-wordmark" src="/brand/wordmark-white.png?v=r09" width="112" height="44" alt="Lexote" />
+      </a>
+      <div class="nav-actions">
+        <nav class="language-switch" aria-label="Language / Dil">
+          <button type="button" lang="tr" data-verify-language="tr" aria-pressed="true">TR</button>
+          <button type="button" lang="en" data-verify-language="en" aria-pressed="false">EN</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="missing status">
+    <div class="container missing-grid">
+      <div class="missing-copy" aria-live="polite">
+        <p class="eyebrow" id="label"></p>
+        <h1 id="title"></h1>
+        <p class="sub" id="body"></p>
+        <div class="missing-actions">
+          <a class="btn btn-gold" id="open" href="lexote://" hidden></a>
+          <button class="btn btn-gold" id="retry" type="button" hidden></button>
+        </div>
+      </div>
+
+      <div class="leaf-stage" id="stage" aria-hidden="true">
+        <div class="leaf-pad">
+          <div class="leaf"><b id="strip"></b>
+            <svg class="s-loading" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" opacity=".2"/><path class="turning" d="M21 12a9 9 0 0 0-9-9"/></svg>
+            <svg class="s-done" viewBox="0 0 24 24"><path class="pen" pathLength="1" d="M4 12.8 9.6 18.4 20.4 6.4"/></svg>
+            <svg class="s-bad bad" viewBox="0 0 24 24"><path class="pen" pathLength="1" d="M6 6l12 12"/><path class="pen" pathLength="1" d="M18 6 6 18"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
+  </div>
   <script>
     (function () {
       var v = window.__lexoteVerify
       if (!v) return
       var COPY = {
         tr: {
+          label: 'E-posta doğrulama',
+          strip: 'E-posta',
           loadingTitle: 'E-posta adresiniz doğrulanıyor',
           loadingBody: 'Lütfen bekleyin.',
           doneTitle: 'E-posta adresiniz doğrulandı',
@@ -86,6 +97,8 @@
           retry: 'Tekrar dene'
         },
         en: {
+          label: 'Email verification',
+          strip: 'Email',
           loadingTitle: 'Verifying your email address',
           loadingBody: 'Please wait.',
           doneTitle: 'Your email address has been verified',
@@ -105,6 +118,9 @@
       function updateLanguage() {
         t = COPY[v.lang]
         document.documentElement.lang = v.lang
+        $('label').textContent = t.label
+        $('strip').textContent = t.strip
+        $('home').href = v.lang === 'en' ? '/en/' : '/'
         $('open').textContent = t.open
         $('retry').textContent = t.retry
         document.querySelectorAll('[data-verify-language]').forEach(function (button) {
@@ -124,11 +140,10 @@
         currentState = state
         $('title').textContent = t[state + 'Title']
         $('body').textContent = t[state + 'Body']
-        $('rule').className = state === 'invalid' || state === 'error' ? 'rule bad' : 'rule'
-        $('spinner').hidden = state !== 'loading'
+        $('stage').className = 'leaf-stage is-' + state
         $('open').hidden = state !== 'done' && state !== 'invalid'
         $('retry').hidden = state !== 'error'
-        $('main').className = 'ready'
+        $('page').className = 'ready'
       }
 
       function verify() {
