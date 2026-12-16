@@ -9,20 +9,68 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=r09" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=r09" />
   <link rel="manifest" href="/en/site.webmanifest" />
-  <link rel="stylesheet" href="/styles.css?v=20261030-brand-r09" />
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=20261216-404" />
   <script src="/language.js?v=20261027-language" defer></script>
 </head>
 <body>
-  <main class="download" style="min-height: 100vh; display: flex; align-items: center;">
-    <div class="container">
-      <nav class="language-switch" aria-label="Language / Dil">
-        <a data-language-link href="/404.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
-        <a data-language-link href="/en/404.html" hreflang="en" lang="en" aria-current="page" title="English">EN</a>
-      </nav>
-      <p class="eyebrow">404</p>
-      <h1 style="margin-top: 18px;">This page <em>does not exist.</em></h1>
-      <a class="btn btn-gold" href="/en/">Return to the home page</a>
+
+  <header class="navbar still">
+    <div class="container nav-inner">
+      <a class="brand" href="/en/" aria-label="Lexote home" data-en-label="Lexote home">
+        <img class="mark" src="/brand/icon.png?v=r09" width="36" height="36" alt="" />
+        <img class="brand-wordmark" src="/brand/wordmark-white.png?v=r09" width="112" height="44" alt="Lexote" />
+      </a>
+      <div class="nav-actions">
+        <nav class="language-switch" aria-label="Language / Dil">
+          <a data-language-link href="/404.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+          <a data-language-link href="/en/404.html" hreflang="en" lang="en" aria-current="page" title="English">EN</a>
+        </nav>
+        <a class="btn btn-ghost" href="/en/#indir" data-en="Download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="missing">
+    <div class="container missing-grid">
+      <div class="missing-copy">
+        <p class="eyebrow">404</p>
+        <h1><span data-en="This page">This page</span> <em data-en="does not exist.">does not exist.</em></h1>
+        <p class="sub" data-en="Just like 31 February. The address may have changed or been mistyped.">Just like 31 February. The address may have changed or been mistyped.</p>
+        <div class="missing-actions">
+          <a class="btn btn-gold" href="/en/" data-en="Return to the home page">Return to the home page</a>
+          <a class="btn btn-ghost" href="/en/#sss" data-en="FAQs">FAQs</a>
+        </div>
+      </div>
+
+      <!-- Takvim yaprağı: 28, 29, 30 çevrilir, olmayan günde (31 Şubat) kalır. Süs; ekran okuyucuya kapalı. -->
+      <div class="leaf-stage" aria-hidden="true">
+        <div class="leaf-pad">
+          <div class="leaf"><b data-en="February">February</b><i>31</i></div>
+          <div class="leaf leaf-turn t3"><b data-en="February">February</b><i>30</i></div>
+          <div class="leaf leaf-turn t2"><b data-en="February">February</b><i>29</i></div>
+          <div class="leaf leaf-turn t1"><b data-en="February">February</b><i>28</i></div>
+        </div>
+      </div>
     </div>
   </main>
+
+  <script>
+    // GitHub Pages olmayan her adreste bu dosyayı gösterir; /en/ altındaki adreslerde de.
+    // O adreslerde metinler yerinde İngilizceye çevrilir, yazılan adres değişmez.
+    // data-en metinleri i18n/en.json ile aynı olmalı (scripts/check-i18n.cjs denetler).
+    (function () {
+      var root = document.documentElement;
+      if (root.lang === 'en' || !/^\/en(\/|$)/.test(location.pathname)) return;
+      root.lang = 'en';
+      document.title = 'Page not found — Lexote';
+      document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+      document.querySelectorAll('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-en-label')); });
+      document.querySelectorAll('a[href="/en/"], a[href^="/#"]').forEach(function (a) { a.setAttribute('href', '/en' + a.getAttribute('href')); });
+      document.querySelectorAll('[data-language-link]').forEach(function (a) {
+        if (a.lang === 'en') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    })();
+  </script>
 </body>
 </html>

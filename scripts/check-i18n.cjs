@@ -54,6 +54,11 @@ async function verification(pathname,query){
   assert.equal(v.context.document.documentElement.lang,'tr');
   v=await verification('/en/dogrula.html','?mode=bad');
   assert.equal(v.fetches,0);assert.equal(v.replaced,'/en/');
+  // 404.html also answers missing /en/ addresses; its in-place English must match the catalogue.
+  const reviewed=new Set(JSON.parse(fs.readFileSync(path.join(root,'i18n/en.json'),'utf8'))['404.html']);
+  const inPlace=[...fs.readFileSync(path.join(root,'404.html'),'utf8').matchAll(/ data-en(?:-label)?="([^"]*)"/g)].map(m=>m[1]);
+  assert(inPlace.length>0);
+  for(const text of inPlace)assert(reviewed.has(text),'404.html data-en is not in i18n/en.json: '+text);
   for(const name of ['index.html','privacy.html','terms.html','dogrula.html','404.html'])for(const prefix of ['', 'en/']){
     const html=fs.readFileSync(path.join(root,prefix+name),'utf8');
     for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){

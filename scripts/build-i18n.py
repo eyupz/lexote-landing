@@ -172,6 +172,7 @@ def main():
         output = output.replace('hreflang="en" lang="en"', 'hreflang="en" lang="en" aria-current="page"')
         if filename == '404.html':
             output = output.replace('href="/"', 'href="/en/"')
+            output = output.replace('href="/#', 'href="/en/#')
         if filename == 'index.html':
             output = localize_schema(output)
         output = output.replace('href="/site.webmanifest"', 'href="/en/site.webmanifest"')
