@@ -165,6 +165,8 @@ def main():
         for prefix in ('fonts/', 'img/', 'media/', 'styles.css', 'language.js'):
             output = output.replace('"' + prefix, '"/' + prefix).replace("'" + prefix, "'/" + prefix)
         output = output.replace('https://apps.apple.com/tr/', 'https://apps.apple.com/')
+        # The product guide has its own English address.
+        output = output.replace('href="/rehber/"', 'href="/en/guides/"')
         # Screens, videos and the share image have their own English versions.
         output = re.sub(r'((?:img|media)/\d{8})/tr/', r'\1/en/', output)
         output = output.replace('/og-image.jpg', '/og-image-en.jpg')

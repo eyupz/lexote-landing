@@ -192,6 +192,11 @@ a.store:hover { border-color: var(--gold); color: var(--text); }
 .faq-item p { max-width: 46em; padding: 0 0 26px; color: var(--text-2); font-size: 16px; line-height: 1.7; }
 .faq-item p a { color: var(--text); border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
 .faq-item p a:hover { color: var(--gold-soft); border-color: var(--gold); }
+.faq-more { margin-top: 26px; font-size: 15px; }
+.faq-more a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-2); border-bottom: 1px solid var(--line); }
+.faq-more a::after { content: '→'; color: var(--gold); transition: transform .2s ease; }
+.faq-more a:hover { color: var(--gold-soft); border-color: var(--gold); }
+.faq-more a:hover::after { transform: translateX(3px); }
 
 /* ═══ Ekran kartları ═══ */
 .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
@@ -252,6 +257,7 @@ a.store:hover { border-color: var(--gold); color: var(--text); }
 /* ═══ Alt bilgi ═══ */
 .footer { border-top: 1px solid var(--line-soft); padding: 56px 0 32px; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+.footer-grid:has(> :nth-child(4)) { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
 .footer-brand p { margin-top: 12px; color: var(--muted); font-size: 14.5px; max-width: 26em; }
 .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
 .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; color: var(--text-2); transition: color .2s ease, border-color .2s ease, background .2s ease; }

@@ -19,6 +19,11 @@
 ## Official product pages
 - [English home](https://lexote.com.tr/en/)
 - [Guides](https://lexote.com.tr/en/guides/)
+  - [What if the last day falls on a holiday?](https://lexote.com.tr/en/guides/holiday-last-day.html): Holidays count towards a period; only a last day falling on a holiday moves to the next working day. Lexote shows both dates.
+  - [Why is one month different from 30 days?](https://lexote.com.tr/en/guides/one-month-30-days.html): A period in months follows the calendar; a period in days is a day count. Lexote offers them as separate options.
+  - [When are the five days for electronic service added?](https://lexote.com.tr/en/guides/electronic-service.html): UETS receipt, deemed service and the time limit are separate stages. Lexote shows all three.
+  - [When does the judicial recess extend a deadline?](https://lexote.com.tr/en/guides/judicial-recess.html): Civil, administrative and criminal procedure apply different rules. Lexote warns according to the procedure you choose and never changes the saved date on its own.
+  - [How are periods in working days counted?](https://lexote.com.tr/en/guides/working-days.html): Some periods are set in working days by law. Lexote shows that calculation separately; under the general rule, holidays count.
 - [Privacy notice](https://lexote.com.tr/en/privacy.html)
 - [Terms of use](https://lexote.com.tr/en/terms.html)
 - [App Store](https://apps.apple.com/app/lexote/id6779772543)

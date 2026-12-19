@@ -33,6 +33,12 @@
 - E-posta: info@lexote.com.tr
 
 ## Ürün rehberleri
-- https://lexote.com.tr/rehber/
+Lexote’nin süre hesabını örnek tarihler ve mevzuat kaynaklarıyla açıklar.
+- [Tüm rehberler](https://lexote.com.tr/rehber/)
+- [Son gün bayrama denk gelirse?](https://lexote.com.tr/rehber/tatil-son-gun.html): Tatiller süreye dâhildir; yalnızca son gün tatile rastlarsa süre ilk iş gününe geçer. Lexote iki tarihi ayrı gösterir.
+- [Bir ay ile 30 gün neden aynı değildir?](https://lexote.com.tr/rehber/bir-ay-30-gun.html): Ay olarak verilen süre takvim ayıyla, gün olarak verilen süre gün sayısıyla hesaplanır. Lexote ikisini ayrı seçenek olarak sunar.
+- [E-tebligatta beş gün hangi aşamada hesaplanır?](https://lexote.com.tr/rehber/e-tebligat.html): UETS’ye ulaşma tarihi, kanuni tebliğ günü ve hukuki süre ayrı aşamalardır. Lexote üçünü ayrı gösterir.
+- [Adli tatil süreyi ne zaman uzatır?](https://lexote.com.tr/rehber/adli-tatil.html): HMK, İYUK ve CMK’da kural farklıdır. Lexote seçtiğiniz usule göre uyarır; kaydedilen tarihi kendiliğinden değiştirmez.
+- [İş günüyle verilen süreler nasıl sayılır?](https://lexote.com.tr/rehber/is-gunu.html): Bazı süreler kanunda iş günü olarak belirlenir. Lexote bu hesabı ayrıca gösterir; genel kuralda tatiller süreye dâhildir.
 
 - [English product summary](https://lexote.com.tr/en/llms.txt)

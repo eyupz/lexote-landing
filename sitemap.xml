@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lexote.com.tr/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lexote.com.tr/privacy.html</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://lexote.com.tr/en/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lexote.com.tr/en/privacy.html</loc>
@@ -24,10 +24,16 @@
     <loc>https://lexote.com.tr/en/terms.html</loc>
     <lastmod>2026-11-13</lastmod>
   </url>
-  <url><loc>https://lexote.com.tr/rehber/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://lexote.com.tr/rehber/e-tebligat.html</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://lexote.com.tr/rehber/bir-ay-30-gun.html</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://lexote.com.tr/en/guides/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://lexote.com.tr/en/guides/electronic-service.html</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://lexote.com.tr/en/guides/one-month-30-days.html</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/tatil-son-gun.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/bir-ay-30-gun.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/e-tebligat.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/adli-tatil.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/rehber/is-gunu.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/holiday-last-day.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/one-month-30-days.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/electronic-service.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/judicial-recess.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://lexote.com.tr/en/guides/working-days.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
