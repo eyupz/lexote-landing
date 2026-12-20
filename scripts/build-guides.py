@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://lexote.com.tr'
 CHECKED = '2026-12-19'
-CSS = '/styles.css?v=20261219-1'
+CSS = '/styles.css?v=20261221-1'
 GUIDE_CSS = '/guide.css?v=20261219-1'
 
 HMK = 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf'
